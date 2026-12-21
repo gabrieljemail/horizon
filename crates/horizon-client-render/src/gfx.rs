@@ -6437,11 +6437,19 @@ impl Renderer {
         }
         self.config.width = width;
         self.config.height = height;
+
+        // This condition and the one later exists because crappy graphics drivers (like Intel on iGPUs or AMD) can cause
+        // device lost errors on resize or surface recreation (#25593).
+        if self.device_lost() { return; }
+        
         if self.surface.is_some() {
             self.configure_surface();
         } else {
             self.offscreen = Some(Self::offscreen_target(&self.device, &self.config));
         }
+
+        if self.device_lost() { return; }
+        
         self.remake_depth();
         // Effects that had no room try again at the new size (#13624).
         self.frame_gen.no_room = false;
