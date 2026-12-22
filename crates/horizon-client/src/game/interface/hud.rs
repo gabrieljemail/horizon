@@ -267,6 +267,8 @@ impl Game<'_> {
                         &mut decorate as &mut horizon_client::multiplayer::DecorateServerRow<'_>,
                     );
                 title.set_title_banner_mode(self.settings.extras.title_banner_mode);
+                // One texture store for this batch: Sunray and mods both upload to it.
+                batch.dynamic_store = Some(self.dynamic_textures.gpu_store());
                 title.draw_with_items(
                     &self.gui.atlas,
                     Some(&self.pack.item_renderer),

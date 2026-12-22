@@ -8,6 +8,9 @@ description = "Downloads, prepares and starts Horizon builds"
 [workspace]
 
 [dependencies]
+# Sunray's front-end (src/bin/sunray-launcher.rs): Pincel's managed renderer.
+pincel_window = { path = "../../Pincel/src/pincel/window" }
+pincel_core = { path = "../../Pincel/src/pincel/rust", default-features = false }
 horizon-addresses = { path = "../crates/horizon-addresses" }
 # Reads the object members out of the mods' rlibs for the API route's C link (`native_mods/api_route.rs`).
 object = { version = "0.39", default-features = false, features = ["read_core", "archive", "elf", "pe", "std"] }

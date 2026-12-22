@@ -2013,6 +2013,24 @@ impl HudAtlas {
         let mut pixels = vec![0u8; (width * height * 4) as usize];
         let mut sprites = HashMap::new();
         let mut at_scale_one = HashMap::new();
+        if let Some(skin) = crate::skin::get() {
+            for (name, w, h, data) in &mut images {
+                // A bordered image carries a 1-pixel wrapped edge around it.
+                let b = u32::from(bordered.contains(name));
+                let (iw, ih) = (*w - 2 * b, *h - 2 * b);
+                if data.is_empty() {
+                    continue;
+                }
+                let Some(inner) = skin(name, iw, ih) else {
+                    continue;
+                };
+                for (i, pixel) in data.chunks_exact_mut(4).enumerate() {
+                    let (x, y) = (i as u32 % *w, i as u32 / *w);
+                    let (x, y) = ((x + iw - b) % iw, (y + ih - b) % ih);
+                    pixel.copy_from_slice(&inner[((y * iw + x) * 4) as usize..][..4]);
+                }
+            }
+        }
         let mut translucent = HashSet::new();
         for ((name, w, h, data), (px, py)) in images.iter().zip(placements) {
             if data

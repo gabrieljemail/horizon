@@ -8796,7 +8796,7 @@ impl Game<'_> {
                 self.extract_arm_poses();
                 let mut hud = self.prepare_frame_hud(size, reload_frame);
                 hud.dynamic_store = Some(self.dynamic_textures.gpu_store());
-                hud.dynamic_commands = self.dynamic_textures.take_commands();
+                hud.dynamic_commands.extend(self.dynamic_textures.take_commands());
                 hud.patches.append(&mut self.map_patches);
                 hud.patches.append(self.text_patches.get_mut());
                 pr.lap("pr_hud");
@@ -9510,7 +9510,7 @@ impl Game<'_> {
         // map_patches any earlier leaves them a frame behind.
         hud.patches.append(&mut self.map_patches);
         // Client mods' standalone dynamic textures queued this frame.
-        hud.dynamic_commands = self.dynamic_textures.take_commands();
+        hud.dynamic_commands.extend(self.dynamic_textures.take_commands());
         hud.dynamic_store = Some(self.dynamic_textures.gpu_store());
         hud.patches.append(self.text_patches.get_mut());
         let entity_spans = std::mem::take(self.entity_spans.get_mut());

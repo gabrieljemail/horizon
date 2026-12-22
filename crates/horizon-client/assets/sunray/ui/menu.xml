@@ -1,0 +1,13 @@
+<Canvas foreground="#e8eaed" fontSize="10">
+	<Stack dock="fill" dock:to="screen" background="#0000008c"/>
+	<Row anchor:left="screen" anchor:top="screen" translateY="10" width="{width}" height="48" alignItems="center">
+		<Image src="sunray:logo" width="48" height="48" imageFilter="nearest"/>
+	</Row>
+	<Row anchor:left="screen" anchor:top="screen" translateY="60" width="{width}" height="26" alignItems="center">
+		<Text textShadow="1 1 #000000aa" fontWeight="semibold" fontSize="22">Sunray</Text>
+	</Row>
+	<Row anchor:left="screen" anchor:top="screen" translateY="88" width="{width}" height="12" alignItems="center">
+		<Text foreground="#ffff55" textShadow="1 1 #3f3f15" fontWeight="semibold" fontSize="9">{splash}</Text>
+	</Row>
+{buttons}
+</Canvas>

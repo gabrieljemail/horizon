@@ -128,6 +128,11 @@ impl Default for DynamicTextureGpuStore {
 }
 
 impl DynamicTextureGpuStore {
+    /// Whether `handle` has a live texture here.
+    pub fn holds(&self, handle: u32) -> bool {
+        self.textures.contains_key(&handle)
+    }
+
     pub(crate) fn revision(&self, handle: u32) -> Option<u64> {
         self.textures.get(&handle).map(|t| t.revision)
     }

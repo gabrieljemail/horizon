@@ -1,0 +1,3 @@
+<Canvas>
+	<Stack dock="fill" dock:to="screen" background="#1e1e1e" borderWidth="1" borderColor="#464646"/>
+</Canvas>

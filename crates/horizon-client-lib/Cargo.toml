@@ -16,6 +16,8 @@ horizon-game-discovery = { path = "../horizon-game-discovery" }
 path = "../horizon-client/src/client_lib.rs"
 
 [dependencies]
+# Sunray's main menu (title/sunray.rs): Pincel as a Rust library, without its C ABI.
+pincel_core = { path = "../../../Pincel/src/pincel/rust", default-features = false }
 horizon-guest-stack = { path = "../horizon-guest-stack" }
 horizon-mod-api-macros = { path = "../horizon-mod-api-macros" }
 horizon-engine-slots = { path = "../horizon-engine-slots" }

@@ -1,0 +1,4 @@
+<Row anchor:left="screen" anchor:top="screen" translateX="{x}" translateY="{y}" width="{w}" height="20" background="{background}" borderWidth="1" borderColor="{border}" foreground="{foreground}" shadow="0 2 0 #000000" gap="4" alignItems="center">
+	{icon}
+	<Text fontWeight="semibold">{label}</Text>
+</Row>

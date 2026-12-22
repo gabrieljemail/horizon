@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sunray launcher: the main layout. A nav column on the left, the play page on the right. -->
+<Canvas foreground="#e8eaed" fontSize="16">
+	<Theme>
+		<Button background="#1e1e1e" background:hover="#262626" borderWidth="1" borderColor="#464646" foreground="#b9b9b9" cornerRadius="0" shadow="0 3 0 #000000" padding="8 12" alignItems="center" transition="0.12s ease-out"/>
+		<Class name="nav" width="fill" margin="0 0 8 0"/>
+		<Class name="card" background="#1a1a1a" borderWidth="1" borderColor="#333333" padding="16" gap="8" width="fill"/>
+		<Class name="muted" foreground="#8b93a1" fontSize="14"/>
+		<Class name="version" width="fill" margin="0 0 4 0" shadow="0 2 0 #000000"/>
+	</Theme>
+	<Row dock="fill" dock:to="screen" background="#101010">
+		<Column width="210" height="fill" background="#161616" padding="16">
+			<Text fontSize="30" fontWeight="semibold" margin="0 0 20 0">Sunray</Text>
+			<Button classes="nav" borderColor="#f97636" foreground="#ffffff" on:click="emit(home)"><Text>Home</Text></Button>
+			<Button classes="nav" on:click="emit(versions)"><Text>Versions</Text></Button>
+			<Button classes="nav" on:click="emit(instances)"><Text>Instances</Text></Button>
+			<Button classes="nav" on:click="emit(mods)"><Text>Mods</Text></Button>
+			<Button classes="nav" on:click="emit(servers)"><Text>Servers</Text></Button>
+			<Button classes="nav" on:click="emit(settings)"><Text>Settings</Text></Button>
+		</Column>
+		<Column weight="1" height="fill" padding="24" gap="16">
+			<Column classes="card">
+				<Text classes="muted">INSTANCE</Text>
+				<Text id="instance" fontSize="24" fontWeight="semibold">Default</Text>
+				<Text id="selected" classes="muted">No version installed</Text>
+				<Row gap="12">
+					<Button id="play" width="220" background="#f97636" background:hover="#d75414" borderColor="#f97636" foreground="#000000" shadow="0 3 0 #8a3610" alignItems="center" on:click="emit(play)">
+						<Text id="playLabel" fontSize="24" fontWeight="semibold">Play</Text>
+					</Button>
+					<Button on:click="emit(install)"><Text id="installLabel">Install latest</Text></Button>
+					<Button on:click="emit(refresh)"><Text>Refresh</Text></Button>
+				</Row>
+				<Text id="status" classes="muted">Loading releases...</Text>
+			</Column>
+			<Column classes="card">
+				<Text classes="muted">INSTALLED VERSIONS</Text>
+				<Button classes="version" on:click="emit(pick0)"><Text id="version0">-</Text></Button>
+				<Button classes="version" on:click="emit(pick1)"><Text id="version1">-</Text></Button>
+				<Button classes="version" on:click="emit(pick2)"><Text id="version2">-</Text></Button>
+				<Button classes="version" on:click="emit(pick3)"><Text id="version3">-</Text></Button>
+				<Button classes="version" on:click="emit(pick4)"><Text id="version4">-</Text></Button>
+			</Column>
+			<Column classes="card">
+				<Text classes="muted">GAME OUTPUT</Text>
+				<Text id="log0" fontSize="13"> </Text>
+				<Text id="log1" fontSize="13"> </Text>
+				<Text id="log2" fontSize="13"> </Text>
+				<Text id="log3" fontSize="13"> </Text>
+			</Column>
+		</Column>
+	</Row>
+</Canvas>

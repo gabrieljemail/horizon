@@ -24,6 +24,7 @@ mod buffet;
 mod confirm_experiments;
 mod create_world;
 mod draw;
+pub mod sunray;
 mod edit_world;
 mod experiments;
 mod flat;

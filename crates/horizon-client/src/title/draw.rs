@@ -271,6 +271,36 @@ impl Title {
         );
     }
 
+    /// The main page as Sunray paints it (`sunray`); the icon buttons' sprites
+    /// are drawn over it by the button loop.
+    fn draw_sunray(&self, batch: &mut HudBatch, cursor: (f32, f32), hide_splash: bool) -> bool {
+        let (w, h) = (batch.width.ceil(), batch.height.ceil());
+        let buttons: Vec<_> = self
+            .buttons(w, h)
+            .into_iter()
+            .map(|b| {
+                let inside = cursor.0 >= b.x
+                    && cursor.0 < b.x + b.w
+                    && cursor.1 >= b.y
+                    && cursor.1 < b.y + 20.0;
+                super::sunray::MenuButton {
+                    rect: [b.x, b.y, b.w],
+                    icon: match b.id {
+                        1 => Some("user"),
+                        2 => Some("quit"),
+                        3 => Some("wrench"),
+                        4 => Some("users"),
+                        _ => None,
+                    },
+                    label: if b.icon.is_some() { String::new() } else { b.label },
+                    enabled: b.enabled,
+                    hover: b.enabled && (inside || self.focused_button == Some(b.id)),
+                }
+            })
+            .collect();
+        super::sunray::draw(batch, self.splash_text(hide_splash), &buttons)
+    }
+
     pub fn draw_notice(&self, atlas: &HudAtlas, batch: &mut HudBatch, cursor: (f32, f32)) {
         let (w, h) = (batch.width.ceil(), batch.height.ceil());
         let notice = &lang::get_or(
@@ -407,10 +437,16 @@ impl Title {
         {
             crate::widgets::begin_screen(|| info);
         }
+        let mut sunray_drawn = false;
         match &self.mode {
             Mode::Main => {
                 phases(crate::screen_draw::RenderPhase::Background, batch);
-                if self.title_banner_mode.get().active()
+                if super::sunray::ENABLED.load(std::sync::atomic::Ordering::Relaxed) {
+                    sunray_drawn = self.draw_sunray(batch, cursor, hide_splash);
+                }
+                if sunray_drawn {
+                    self.pause_edition_timer();
+                } else if self.title_banner_mode.get().active()
                     && crate::options_ui::HORIZON_EXTRAS.load(std::sync::atomic::Ordering::Relaxed)
                 {
                     self.draw_main_logo(atlas, batch, w, h, cursor);
@@ -418,7 +454,7 @@ impl Title {
                     self.pause_edition_timer();
                     draw_logo(atlas, batch, w);
                 }
-                if let Some(splash) = self.splash_text(hide_splash) {
+                if let Some(splash) = self.splash_text(hide_splash).filter(|_| !sunray_drawn) {
                     let tw = HudBatch::text_width(atlas, splash);
                     let start = batch.vertices.len();
                     batch.text(
@@ -445,7 +481,7 @@ impl Title {
                         ];
                     }
                 }
-                let version = format!("Horizon {} (Rust)", horizon_core::VANILLA_VERSION);
+                let version = format!("{} {} (Rust)", if sunray_drawn { "Sunray: Horizon" } else { "Horizon" }, horizon_core::VANILLA_VERSION);
                 batch.text(atlas, &version, 2.0, h - 10.0, u32::MAX, true);
                 // A nightly names its build in the top-left corner, the one spot no button reaches at any GUI
                 // scale, so screenshots and reports say which build they come from.
@@ -1046,7 +1082,9 @@ impl Title {
             // `Button.extractContents`: `blitSprite` with the sprite's own `gui.scaling`, so
             // a pack's button of another size (a 20x20 nine-slice) draws as it does on the
             // other screens.
-            crate::ui::nine_slice(batch, atlas, sprite, b.x, b.y, b.w, 20.0, u32::MAX);
+            if !sunray_drawn {
+                crate::ui::nine_slice(batch, atlas, sprite, b.x, b.y, b.w, 20.0, u32::MAX);
+            }
             let color = if b.enabled {
                 u32::MAX
             } else {
@@ -1066,7 +1104,9 @@ impl Title {
                 );
                 continue;
             }
-            b.draw_label(batch, atlas, color);
+            if !sunray_drawn {
+                b.draw_label(batch, atlas, color);
+            }
             if let Some((icon, size)) = b.trailing {
                 // TextAndIcon: `x + width - spriteWidth - 2`, centred in the height.
                 batch.sprite_scaled(
