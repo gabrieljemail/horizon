@@ -585,6 +585,9 @@ impl OptionsUi {
                 });
                 let list_start = out.len();
                 let mut y = top + 2.0 - self.scroll;
+                let (big, pair) = (crate::skin::row(false), crate::skin::row(true));
+                let [bx, by, bw] = big.cells[0];
+                let [[ax, ay, aw], [bx2, by2, bw2]] = pair.cells;
                 for row in self.list_rows(s) {
                     rows.begin(&out, y);
                     match row {
@@ -613,41 +616,43 @@ impl OptionsUi {
                             y += 16.0;
                         }
                         Row::Big(opt) => {
-                            let at = (cx - 155.0, y + 2.0);
+                            let at = (cx + bx, y + by);
                             out.push(if self.split_guest && opt == Opt::SoundDevice {
                                 // The output is P1's, whatever this player's profile keeps.
                                 let mut shown = s.clone();
                                 shown.sound_device.clone_from(&self.split_output);
-                                inactive(option_widget(&shown, opt, at.0, at.1, 310.0))
+                                inactive(option_widget(&shown, opt, at.0, at.1, bw))
                             } else {
-                                option_widget(s, opt, at.0, at.1, 310.0)
+                                option_widget(s, opt, at.0, at.1, bw)
                             });
-                            y += 25.0;
+                            y += big.height;
                         }
                         Row::Pair(a, b) => {
-                            out.push(option_widget(s, a, cx - 155.0, y + 2.0, 150.0));
+                            out.push(option_widget(s, a, cx + ax, y + ay, aw));
                             if let Some(b) = b {
-                                let at = (cx + 5.0, y + 2.0);
+                                let at = (cx + bx2, y + by2);
                                 out.push(if self.split_guest && b == Opt::DirectionalAudio {
                                     let label =
                                         generic(b.caption(), on_off(self.split_directional));
-                                    inactive(button(at.0, at.1, 150.0, label, Act::Cycle(b)))
+                                    inactive(button(at.0, at.1, bw2, label, Act::Cycle(b)))
                                 } else {
-                                    option_widget(s, b, at.0, at.1, 150.0)
+                                    option_widget(s, b, at.0, at.1, bw2)
                                 });
                             }
-                            y += 25.0;
+                            y += pair.height;
                         }
                         Row::Buttons(mut a, b) => {
-                            a.x = cx - 155.0;
-                            a.y = y + 2.0;
+                            // A lone button keeps the width its page gave it.
+                            (a.x, a.y) = (cx + ax, y + ay);
+                            if b.is_some() {
+                                a.w = aw;
+                            }
                             out.push(a);
                             if let Some(mut b) = b {
-                                b.x = cx + 5.0;
-                                b.y = y + 2.0;
+                                (b.x, b.y, b.w) = (cx + bx2, y + by2, bw2);
                                 out.push(b);
                             }
-                            y += 25.0;
+                            y += pair.height;
                         }
                         Row::Key {
                             label,

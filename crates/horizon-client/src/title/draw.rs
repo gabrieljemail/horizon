@@ -481,7 +481,7 @@ impl Title {
                         ];
                     }
                 }
-                let version = format!("{} {} (Rust)", if sunray_drawn { "Sunray: Horizon" } else { "Horizon" }, horizon_core::VANILLA_VERSION);
+                let version = format!("{} {} (Rust)", if sunray_drawn { "Pincel-Horizon" } else { "Horizon" }, horizon_core::VANILLA_VERSION);
                 batch.text(atlas, &version, 2.0, h - 10.0, u32::MAX, true);
                 // A nightly names its build in the top-left corner, the one spot no button reaches at any GUI
                 // scale, so screenshots and reports say which build they come from.

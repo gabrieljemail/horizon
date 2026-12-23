@@ -1074,6 +1074,11 @@ fn load_true_type(source: &ResourceSource, p: &serde_json::Value) -> Option<True
         .read(&resource_path(file, "font", ""))
         .map_err(|e| log::warn!("font file {file}: {e}"))
         .ok()?;
+    true_type(file, data, p)
+}
+
+/// The provider over a font file's bytes.
+fn true_type(file: &str, data: Vec<u8>, p: &serde_json::Value) -> Option<TrueType> {
     // FT_Get_Font_Format must say TrueType: CFF outlines ("OTTO") are refused.
     if data.starts_with(b"OTTO") {
         log::warn!("font file {file} is not in TTF format");
@@ -1577,7 +1582,15 @@ impl Font {
         pixels: &[u8],
     ) -> Vec<Provider> {
         let all = providers(&self.source, id);
-        all.iter()
+        // The replacement font goes first, so it wins wherever it has a glyph.
+        let replacement = (id == DEFAULT)
+            .then(crate::skin::font)
+            .flatten()
+            .and_then(|(data, p)| {
+                let font = true_type("replacement", data, &p)?;
+                Some(Provider::TrueType(Filter::of(&p), Box::new(font)))
+            });
+        let listed = all.iter()
             .filter_map(|p| match p["type"].as_str()? {
                 "space" => Some(Provider::Space(
                     Filter::of(p),
@@ -1614,8 +1627,8 @@ impl Font {
                     Box::new(load_true_type(&self.source, p)?),
                 )),
                 _ => None,
-            })
-            .collect()
+            });
+        replacement.into_iter().chain(listed).collect()
     }
     /// Forget rasterized glyphs (after changing font options).
     pub fn reset_cache(&self) {

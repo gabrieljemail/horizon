@@ -1,0 +1,23 @@
+<!-- The pause menu. Rows a server does not use are hidden and close up. -->
+<Canvas>
+	<Stack anchor:left="screen" anchor:top="screen" translateY="{top}" width="{width}" gap="4" alignItems:x="center">
+		<Stack id="return" width="204" height="20"/>
+		<Row gap="8">
+			<Stack id="advancements" width="98" height="20"/>
+			<Stack id="stats" width="98" height="20"/>
+		</Row>
+		<Row gap="4">
+			<Stack id="friends" width="20" height="20"/>
+			<Stack id="other-players" width="20" height="20"/>
+			<Stack id="report-bugs" width="20" height="20"/>
+			<Stack id="feedback" width="20" height="20"/>
+		</Row>
+		<Stack id="additions" width="204" height="20"/>
+		<Stack id="server-links" width="204" height="20"/>
+		<Row gap="8">
+			<Stack id="options" width="98" height="20"/>
+			<Stack id="world-options" width="98" height="20"/>
+		</Row>
+		<Stack id="quit" width="204" height="20"/>
+	</Stack>
+</Canvas>

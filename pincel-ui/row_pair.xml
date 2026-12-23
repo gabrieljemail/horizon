@@ -1,0 +1,10 @@
+<!-- An options row with two controls side by side. -->
+<Canvas>
+	<Stack id="row" anchor:left="screen" anchor:top="screen" width="400" height="25" alignItems:x="center">
+		<Stack height="2"/>
+		<Row gap="10">
+			<Stack id="a" width="150" height="20"/>
+			<Stack id="b" width="150" height="20"/>
+		</Row>
+	</Stack>
+</Canvas>

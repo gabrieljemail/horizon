@@ -1,0 +1,7 @@
+<!-- An options row with one full-width control. `row` sets the row's pitch. -->
+<Canvas>
+	<Stack id="row" anchor:left="screen" anchor:top="screen" width="400" height="25" alignItems:x="center">
+		<Stack height="2"/>
+		<Stack id="a" width="310" height="20"/>
+	</Stack>
+</Canvas>

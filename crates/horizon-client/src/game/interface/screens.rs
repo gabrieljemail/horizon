@@ -287,6 +287,39 @@ fn pause_icons(
         (x0 + 72.0, y, "gui/sprites/pause_menu/feedback"),
     ]
 }
+/// Lets `view_pause.xml` decide where the pause menu's widgets sit. A row a
+/// mod added has no element there, which keeps the built-in layout.
+fn place_pause(w: f32, h: f32, layout: &mut PauseLayout) {
+    let name = |id| match id {
+        0 => "return",
+        4 => "advancements",
+        3 => "stats",
+        14 => "additions",
+        11 => "server-links",
+        1 => "options",
+        9 => "world-options",
+        2 => "quit",
+        _ => "",
+    };
+    let mut ids: Vec<&str> = layout.buttons.iter().map(|b| name(b.4)).collect();
+    ids.extend(["friends", "other-players", "report-bugs", "feedback"]);
+    let extra = u8::from(layout.inputs.links || layout.inputs.additions);
+    let vars = [
+        ("width", (w / 2.0).floor() * 2.0),
+        ("top", pause_grid(w, h, extra).1 + 50.0),
+    ];
+    let Some(rects) = horizon_client::title::sunray::place("view_pause", &vars, (w.ceil(), h.ceil()), &ids)
+    else {
+        return;
+    };
+    let count = layout.buttons.len();
+    for (button, &[x, y, width]) in layout.buttons.iter_mut().zip(&rects) {
+        (button.0, button.1, button.2) = (x, y, width);
+    }
+    for (icon, &[x, y, _]) in layout.icons.iter_mut().zip(&rects[count..]) {
+        (icon.0, icon.1) = (x, y);
+    }
+}
 /// DeathScreen.init: a hardcore player can only spectate.
 /// `DeathScreen.TitleConfirmScreen`: its title and the yes and no labels.
 fn death_confirm_texts() -> (Text, [Text; 2]) {
@@ -409,7 +442,7 @@ impl Game<'_> {
     }
     /// `pause_layout` from inputs already read, as the build compares them.
     pub(super) fn pause_layout_for(&self, inputs: &PauseInputs, w: f32, h: f32) -> PauseLayout {
-        PauseLayout {
+        let mut layout = PauseLayout {
             inputs: inputs.clone(),
             buttons: pause_buttons(
                 w,
@@ -420,7 +453,9 @@ impl Game<'_> {
                 &inputs.rows,
             ),
             icons: pause_icons(w, h, inputs.links, inputs.additions, &inputs.rows),
-        }
+        };
+        place_pause(w, h, &mut layout);
+        layout
     }
 
     /// The pause screen's built controls in `PauseScreen.init` order, for

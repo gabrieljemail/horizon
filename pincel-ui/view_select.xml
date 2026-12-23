@@ -1,0 +1,17 @@
+<!-- The world list's two rows of buttons. -->
+<Canvas>
+	<Stack anchor:left="screen" anchor:bottom="screen" translateY="-8" width="{width}" gap="4" alignItems:x="center">
+		<Row gap="8">
+			<Stack id="play-selected-world" width="150" height="20"/>
+			<Stack id="upgrade-and-play" width="150" height="20"/>
+			<Stack id="attempt-to-recover" width="150" height="20"/>
+			<Stack id="create-new-world" width="150" height="20"/>
+		</Row>
+		<Row gap="8">
+			<Stack id="edit" width="71" height="20"/>
+			<Stack id="delete" width="71" height="20"/>
+			<Stack id="re-create" width="71" height="20"/>
+			<Stack id="back" width="71" height="20"/>
+		</Row>
+	</Stack>
+</Canvas>

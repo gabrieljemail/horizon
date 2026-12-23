@@ -5,7 +5,26 @@ impl Title {
         if !self.removed_children.is_empty() {
             buttons.retain(|b| !self.is_child_removed(&self.child_id(b)));
         }
+        self.sunray_place(w.ceil(), h.ceil(), &mut buttons);
         buttons
+    }
+
+    /// Lets the view's Pincel XML decide where the buttons sit.
+    fn sunray_place(&self, w: f32, h: f32, buttons: &mut [Button]) {
+        let view = match &self.mode {
+            Mode::Main => "view_main",
+            Mode::Select { .. } => "view_select",
+            _ => return,
+        };
+        let Some(ids) = buttons.iter().map(|b| b.agent_id).collect::<Option<Vec<_>>>() else {
+            return;
+        };
+        let vars = [("width", (w / 2.0).floor() * 2.0), ("top", (h / 4.0).floor() + 48.0)];
+        if let Some(rects) = super::sunray::place(view, &vars, (w, h), &ids) {
+            for (button, [x, y, width]) in buttons.iter_mut().zip(rects) {
+                (button.x, button.y, button.w) = (x, y, width);
+            }
+        }
     }
 
     pub(super) fn raw_buttons(&self, w: f32, h: f32) -> Vec<Button> {

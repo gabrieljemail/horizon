@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pincel-Horizon launcher. From the Figma design: the instance sidebar, tab bar, colours and type.
+     From the current launcher: the version pill, the playtime line and the content tabs. -->
+<Canvas background="#1e1e1e" foreground="#ffffff" fontSize="14" fontFamily="Inter">
+	<Theme>
+		<Button background="#00000000" background:hover="#ffffff14" borderWidth="1" borderColor="#00000000" foreground="#ffffff" cornerRadius="8" shadow="none" padding="8" transition="0.12s ease-out"/>
+		<Class name="panel" background="#262626" borderWidth="1" borderColor="#4f4f4f" cornerRadius="8" padding="8"/>
+		<Class name="heading" fontSize="10" fontWeight="semibold" foreground="#ffffff80"/>
+		<Class name="muted" fontSize="12" foreground="#ffffff80"/>
+		<Class name="small" fontSize="10" foreground="#ffffff80"/>
+		<Class name="tab" background="#1e1e1e" background:hover="#2a2a2a" borderWidth="0" padding="8 16" cornerRadius="0"/>
+		<Class name="soft" background="#ffffff1a" background:hover="#ffffff29" borderColor="#ffffff33" padding="8 12"/>
+		<Class name="sub" padding="6 8" fontSize="12"/>
+	</Theme>
+	<Row dock="fill" dock:to="screen" padding="8" gap="0">
+		<Column width="200" height="fill" gap="8">
+			<Column classes="panel" weight="1" height="1" width="fill" gap="8" overflow="scroll">
+				<Text classes="heading">INSTANCES</Text>
+				<Button id="inst0" width="fill" visible="false" on:click="emit(inst0)">
+					<Row gap="8" width="fill" alignItems="center">
+						<Image src="icons/logo.png" width="24" height="24"/>
+						<Column weight="1">
+							<Text id="instName0" fontWeight="semibold">-</Text>
+							<Text id="instNote0" classes="small">-</Text>
+						</Column>
+					</Row>
+				</Button>
+				<Button id="inst1" width="fill" visible="false" on:click="emit(inst1)">
+					<Row gap="8" width="fill" alignItems="center">
+						<Image src="icons/logo.png" width="24" height="24"/>
+						<Column weight="1">
+							<Text id="instName1" fontWeight="semibold">-</Text>
+							<Text id="instNote1" classes="small">-</Text>
+						</Column>
+					</Row>
+				</Button>
+				<Button id="inst2" width="fill" visible="false" on:click="emit(inst2)">
+					<Row gap="8" width="fill" alignItems="center">
+						<Image src="icons/logo.png" width="24" height="24"/>
+						<Column weight="1">
+							<Text id="instName2" fontWeight="semibold">-</Text>
+							<Text id="instNote2" classes="small">-</Text>
+						</Column>
+					</Row>
+				</Button>
+				<Button id="inst3" width="fill" visible="false" on:click="emit(inst3)">
+					<Row gap="8" width="fill" alignItems="center">
+						<Image src="icons/logo.png" width="24" height="24"/>
+						<Column weight="1">
+							<Text id="instName3" fontWeight="semibold">-</Text>
+							<Text id="instNote3" classes="small">-</Text>
+						</Column>
+					</Row>
+				</Button>
+				<Button id="inst4" width="fill" visible="false" on:click="emit(inst4)">
+					<Row gap="8" width="fill" alignItems="center">
+						<Image src="icons/logo.png" width="24" height="24"/>
+						<Column weight="1">
+							<Text id="instName4" fontWeight="semibold">-</Text>
+							<Text id="instNote4" classes="small">-</Text>
+						</Column>
+					</Row>
+				</Button>
+				<Button id="inst5" width="fill" visible="false" on:click="emit(inst5)">
+					<Row gap="8" width="fill" alignItems="center">
+						<Image src="icons/logo.png" width="24" height="24"/>
+						<Column weight="1">
+							<Text id="instName5" fontWeight="semibold">-</Text>
+							<Text id="instNote5" classes="small">-</Text>
+						</Column>
+					</Row>
+				</Button>
+				<Button width="fill" background="#ffffff1a" on:click="emit(create)">
+					<Row gap="4">
+						<Image src="icons/plus.png" width="16" height="16"/>
+						<Text fontSize="12" fontWeight="medium">Create New</Text>
+					</Row>
+				</Button>
+			</Column>
+			<Row classes="panel" width="fill" gap="8" alignItems="center">
+				<Image src="../user.png" width="24" height="24"/>
+				<Text id="account" weight="1" fontWeight="semibold">Not signed in</Text>
+				<Button padding="4" on:click="emit(account)"><Image src="icons/switch.png" width="14" height="14"/></Button>
+				<Button padding="4" on:click="emit(settings)"><Image src="icons/gear.png" width="14" height="14"/></Button>
+			</Row>
+		</Column>
+		<Column weight="1" height="fill" gap="16">
+			<Row gap="0" margin="0 0 0 8">
+				<Button id="tab_home" classes="tab" shadow="0 2 0 -1 #6b4bff" on:click="emit(home)"><Row gap="4"><Image src="icons/rocket.png" width="14" height="14"/><Text fontSize="12">Launchpad</Text></Row></Button>
+				<Button id="tab_mods" classes="tab" on:click="emit(mods)"><Row gap="4"><Image src="icons/blocks.png" width="14" height="14"/><Text fontSize="12">Mods</Text></Row></Button>
+				<Button id="tab_servers" classes="tab" on:click="emit(servers)"><Row gap="4"><Image src="icons/server.png" width="14" height="14"/><Text fontSize="12">Servers</Text></Row></Button>
+				<Button id="tab_versions" classes="tab" on:click="emit(versions)"><Row gap="4"><Text fontSize="12">Versions</Text></Row></Button>
+				<Button id="tab_settings" classes="tab" on:click="emit(settings)"><Row gap="4"><Image src="icons/gear.png" width="14" height="14"/><Text fontSize="12">Settings</Text></Row></Button>
+			</Row>
+			<Column id="main" padding="0 0 0 8" weight="1" height="1" width="fill" gap="16" overflow="scroll">
+				<Column id="page_home" width="fill" gap="24">
+					<Column gap="8">
+						<Image src="icons/logo.png" width="32" height="32"/>
+						<Column>
+							<Text id="instance" fontSize="24" fontWeight="semibold">Default</Text>
+							<Text id="selected" classes="muted">No version installed</Text>
+							<Text id="played" classes="muted" visible="false">-</Text>
+						</Column>
+					</Column>
+					<Column gap="8">
+						<Row gap="8">
+							<Button id="play" background="#45358f" background:hover="#5640bd" borderColor="#6b4bff" padding="8 12" shadow="0 2 8 #6b4bffbf" on:click="emit(play)">
+								<Row gap="4">
+									<Image src="icons/play.png" width="14" height="14"/>
+									<Text id="playLabel" fontWeight="semibold">Play</Text>
+								</Row>
+							</Button>
+							<Button classes="soft" on:click="emit(versions)"><Text id="pill">No version</Text></Button>
+							<Button classes="soft" on:click="emit(edit)">
+								<Row gap="4">
+									<Image src="icons/pencil.png" width="14" height="14"/>
+									<Text fontWeight="medium">Edit</Text>
+								</Row>
+							</Button>
+						</Row>
+						<Text id="status" classes="muted">Loading releases...</Text>
+					</Column>
+					<Column width="fill" background="#ffffff1a" cornerRadius="8" padding="8" gap="8">
+						<Row gap="4">
+							<Button classes="sub" background="#ffffff1a" on:click="emit(log)"><Text fontSize="12">Latest logs</Text></Button>
+							<Button classes="sub" on:click="emit(installed)"><Text fontSize="12">Installed mods</Text></Button>
+							<Button classes="sub" on:click="emit(worlds)"><Text fontSize="12">Worlds</Text></Button>
+							<Button classes="sub" on:click="emit(saved)"><Text fontSize="12">Saved servers</Text></Button>
+							<Button classes="sub" on:click="emit(packs)"><Text fontSize="12">Resource packs</Text></Button>
+							<Button classes="sub" on:click="emit(shaders)"><Text fontSize="12">Shaders</Text></Button>
+							<Button classes="sub" on:click="emit(shots)"><Text fontSize="12">Screenshots</Text></Button>
+						</Row>
+						<Text id="log" width="fill" fontFamily="mono" fontSize="10" foreground="#cfcfcf">The game's output appears here.</Text>
+					</Column>
+				</Column>
+				<Column id="page_versions" width="fill" gap="8" visible="false">
+					<Text classes="heading">INSTALLED VERSIONS</Text>
+					<Button classes="soft" width="fill" on:click="emit(pick0)"><Text id="version0">-</Text></Button>
+					<Button classes="soft" width="fill" on:click="emit(pick1)"><Text id="version1">-</Text></Button>
+					<Button classes="soft" width="fill" on:click="emit(pick2)"><Text id="version2">-</Text></Button>
+					<Button classes="soft" width="fill" on:click="emit(pick3)"><Text id="version3">-</Text></Button>
+					<Button classes="soft" width="fill" on:click="emit(pick4)"><Text id="version4">-</Text></Button>
+					<Row gap="8">
+						<Button classes="soft" on:click="emit(install)"><Text>Install latest</Text></Button>
+						<Button classes="soft" on:click="emit(refresh)"><Text>Refresh</Text></Button>
+					</Row>
+					<Text id="versionStatus" classes="muted"> </Text>
+				</Column>
+				<Column id="page_other" width="fill" visible="false">
+					<Text classes="muted">This page is not ported to Pincel yet.</Text>
+				</Column>
+			</Column>
+		</Column>
+	</Row>
+</Canvas>
